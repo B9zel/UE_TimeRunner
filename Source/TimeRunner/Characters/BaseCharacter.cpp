@@ -92,6 +92,16 @@ FAbilitySystemInitializedDelegate& ABaseCharacter::GetAbilitySystemInitializedDe
 	return AbilitySystemInitializedDelegate;
 }
 
+void ABaseCharacter::SetAttackHit(const FHitResult& Hit)
+{
+	AttackHit = Hit;
+}
+
+const FHitResult& ABaseCharacter::GetAttackHit() const
+{
+	return AttackHit;
+}
+
 void ABaseCharacter::HandleAbilitySystemInitialized()
 {
 }

@@ -11,7 +11,7 @@
 class UHealthAttributeSet;
 class ABaseCharacter;
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FHealthChangeDelegate, AActor*, Instigate, const float, OldValue, const float, NewValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FHealthChangeDelegate, FHitResult, AttackHit, AActor*, Instigate, const float, OldValue, const float, NewValue);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDeadDelegate, AActor*, Instigate);
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
@@ -40,7 +40,7 @@ protected:
 private:
 
 	UFUNCTION()
-	virtual void OnChangeHealth(AActor* Instigator, const float OldValue, const float NewValue);
+	virtual void OnChangeHealth(FHitResult AttackHit,AActor* Instigator, const float OldValue, const float NewValue);
 
 public:
 

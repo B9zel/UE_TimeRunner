@@ -218,6 +218,11 @@ private:
 	UPROPERTY(EditAnywhere, Category = "Parameters|Attack|Tag")
 	FGameplayTag ApplyAttackAbilityTag;
 
+	UPROPERTY(BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	TArray<FHitResult> HitPotentialTargets;
+	UPROPERTY(BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	TArray<FHitResult> HitTargets;
+
 	UPROPERTY(EditAnywhere)
 	bool CanTimeDilation{true};
 

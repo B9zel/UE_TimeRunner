@@ -39,6 +39,10 @@ public:
 	bool IsAbilitySystemInitialized() const;
 	FAbilitySystemInitializedDelegate& GetAbilitySystemInitializedDelegate();
 
+	UFUNCTION(BlueprintCallable)
+	void SetAttackHit(const FHitResult& Hit);
+	const FHitResult& GetAttackHit() const;
+
 protected:
 
 	virtual void BeginPlay() override;
@@ -72,4 +76,6 @@ private:
 	bool bStartupAbilitiesGranted{false};
 	TWeakObjectPtr<UAbilitySystemComponent> StartupAbilitySystem;
 	/*TArray<FGameplayAbilitySpecHandle> StartupAbilityHandles;*/
+
+	FHitResult AttackHit;
 };

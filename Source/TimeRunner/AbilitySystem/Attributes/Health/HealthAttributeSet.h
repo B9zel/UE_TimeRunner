@@ -9,7 +9,7 @@
 
 class UAbilitySystemComponent;
 
-DECLARE_MULTICAST_DELEGATE_ThreeParams(FChangeHealth,AActor*, const float, const float)
+DECLARE_MULTICAST_DELEGATE_FourParams(FChangeHealth, FHitResult, AActor*, const float, const float)
 
 UCLASS()
 class TIMERUNNER_API UHealthAttributeSet : public UBaseAttributeSet

@@ -2,6 +2,8 @@
 
 #include "AbilitySystem/Attributes/Health/HealthAttributeSet.h"
 #include <GameplayEffectExtension.h>
+#include <Characters/BaseCharacter.h>
+#include <Global/PlayerState/TRPlayerState.h>
 
 UHealthAttributeSet::UHealthAttributeSet() : AppliedDamage(0.0f), Healing(0.0f)
 {
@@ -37,6 +39,14 @@ void UHealthAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCall
 
 	if (OldHealth != GetHealth())
 	{
-		ChangeHealth.Broadcast(InstigatActor, OldHealth, GetHealth());
+		FHitResult HitAttack;
+		if (auto PlayerState = Cast<APlayerState>(InstigatActor))
+		{
+			if (auto* BaseCharacter = Cast<ABaseCharacter>(PlayerState->GetPawn()))
+			{
+				HitAttack = BaseCharacter->GetAttackHit();
+			}
+		}
+		ChangeHealth.Broadcast(HitAttack, InstigatActor, OldHealth, GetHealth());
 	}
 }

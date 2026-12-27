@@ -44,9 +44,9 @@ void UHealthComponent::OnFullInitOwner()
 	HealthAttribute->ChangeHealth.AddUObject(this, &ThisClass::OnChangeHealth);
 }
 
-void UHealthComponent::OnChangeHealth(AActor* Instigator, const float OldValue, const float NewValue)
+void UHealthComponent::OnChangeHealth(FHitResult AttackHit, AActor* Instigator, const float OldValue, const float NewValue)
 {
-	ChangeHealth.Broadcast(Instigator, OldValue, NewValue);
+	ChangeHealth.Broadcast(AttackHit, Instigator, OldValue, NewValue);
 	if (FMath::IsNearlyZero(NewValue))
 	{
 		Dead.Broadcast(Instigator);
